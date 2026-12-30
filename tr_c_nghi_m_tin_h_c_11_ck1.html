@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Tin Học 11 - CK1 (Bài 10 - 16)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar for question grid */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-100 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center shadow-inner">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">Tin Học 11 Quiz</h1>
+                    <p class="text-xs sm:text-sm text-blue-100">Ôn tập CK1 • Kết nối tri thức (Bài 10 – 16)</p>
+                </div>
+            </div>
+            <button id="headerHomeBtn" onclick="goHome()" class="hidden px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 transition text-sm font-semibold backdrop-blur border border-white/20">
+                Trang chủ
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+        <!-- HOME SCREEN -->
+        <section id="homeScreen" class="fade-in max-w-4xl mx-auto">
+            <div class="bg-white/90 backdrop-blur rounded-3xl shadow-xl border border-white/70 p-5 sm:p-8">
+                <div class="text-center mb-6 sm:mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 mb-3">
+                        🎮 Chế độ luyện tập tương tác
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Sẵn sàng chinh phục điểm 10?
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-500 mt-2 max-w-xl mx-auto">
+                        Chọn bài học và dạng câu hỏi bên dưới để bắt đầu ôn tập toàn bộ đề cương Tin học 11 cuối kì 1.
+                    </p>
+                </div>
+
+                <!-- Lesson Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-slate-700 mb-3">1. Chọn bài học ôn tập</label>
+                    <div id="lessonGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Question Type & Shuffle -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-3">2. Loại câu hỏi</label>
+                        <div class="flex flex-col gap-2.5" id="typeSelector">
+                            <button type="button" data-type="all" class="type-btn flex items-center justify-between px-4 py-3 rounded-2xl border-2 text-left transition font-medium">
+                                <span>Tất cả (MCQ & Đúng/Sai)</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700" id="countAll">0</span>
+                            </button>
+                            <button type="button" data-type="mcq" class="type-btn flex items-center justify-between px-4 py-3 rounded-2xl border-2 text-left transition font-medium">
+                                <span>Trắc nghiệm (A / B / C / D)</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700" id="countMcq">0</span>
+                            </button>
+                            <button type="button" data-type="tf" class="type-btn flex items-center justify-between px-4 py-3 rounded-2xl border-2 text-left transition font-medium">
+                                <span>Trắc nghiệm Đúng / Sai</span>
+                                <span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700" id="countTf">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-between bg-gradient-to-br from-slate-50 to-indigo-50/60 p-5 rounded-2xl border border-indigo-100">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">3. Tùy chọn thêm</label>
+                            <label class="flex items-center justify-between cursor-pointer bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-indigo-300 transition">
+                                <div>
+                                    <div class="font-semibold text-slate-800 text-sm">Trộn thứ tự câu hỏi</div>
+                                    <div class="text-xs text-slate-500">Xáo trộn ngẫu nhiên khi bắt đầu</div>
+                                </div>
+                                <div class="relative inline-flex items-center">
+                                    <input type="checkbox" id="shuffleToggle" class="sr-only peer" checked>
+                                    <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-indigo-100 flex items-center justify-between">
+                            <span class="text-sm text-slate-600">Số câu sẽ làm:</span>
+                            <span id="selectedCountBadge" class="text-lg font-extrabold text-indigo-700">0 câu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Button -->
+                <button id="startQuizBtn" onclick="startQuiz()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-purple-600 hover:from-indigo-700 hover:via-blue-700 hover:to-purple-700 text-white font-bold text-lg shadow-lg shadow-indigo-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+                    <span>Bắt đầu ôn tập</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" class="hidden fade-in">
+            <!-- Top Stats Bar -->
+            <div class="bg-white/90 backdrop-blur rounded-2xl shadow-md border border-white/70 p-4 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span id="quizLessonLabel" class="px-3 py-1 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700">Tất cả</span>
+                        <span class="text-sm font-semibold text-slate-600">Đã làm: <strong id="answeredCount" class="text-slate-900">0/0</strong></span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-bold">
+                            Điểm: <span id="scoreDisplay">0</span>
+                        </div>
+                        <button onclick="finishQuiz()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition">
+                            Kết thúc & Xem kết quả
+                        </button>
+                    </div>
+                </div>
+                <!-- Progress bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-purple-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Main Layout: Question Card + Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <!-- Question Card -->
+                <div class="lg:col-span-8">
+                    <div id="questionCard" class="bg-white rounded-3xl shadow-xl border border-slate-100 p-5 sm:p-7 fade-in">
+                        <!-- Meta tags -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span id="qNumberTag" class="px-3 py-1 rounded-full bg-blue-600 text-white text-xs font-bold">Câu 1</span>
+                                <span id="qLessonTag" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">Bài 10</span>
+                                <span id="qTypeTag" class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-semibold">Trắc nghiệm</span>
+                            </div>
+                            <span id="qStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full hidden"></span>
+                        </div>
+
+                        <!-- Question Text -->
+                        <h3 id="questionText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-4">
+                            ...
+                        </h3>
+
+                        <!-- Optional extra content (e.g., Grade table for Bai 10 TF Q1) -->
+                        <div id="questionExtra" class="hidden mb-5"></div>
+
+                        <!-- Options Area -->
+                        <div id="optionsContainer" class="space-y-3"></div>
+
+                        <!-- Check Answer Button (for TF questions) -->
+                        <div id="tfActionArea" class="hidden mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <p id="tfHintText" class="text-xs sm:text-sm text-slate-500">Chọn Đúng hoặc Sai cho cả 4 ý rồi nhấn kiểm tra.</p>
+                            <button id="checkTfBtn" onclick="checkTrueFalse()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-md transition">
+                                Kiểm tra đáp án
+                            </button>
+                        </div>
+
+                        <!-- Feedback Message -->
+                        <div id="feedbackBox" class="hidden mt-5 p-4 rounded-2xl border text-sm font-medium"></div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                                Câu trước
+                            </button>
+                            <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition flex items-center gap-1.5 shadow-sm">
+                                Câu tiếp theo
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Palette Sidebar -->
+                <div class="lg:col-span-4">
+                    <div class="bg-white/95 rounded-3xl shadow-lg border border-slate-100 p-5 sticky top-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-slate-800 text-sm">Danh sách câu hỏi</h4>
+                            <span id="gridTotalLabel" class="text-xs text-slate-500 font-medium">0 câu</span>
+                        </div>
+                        <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 mb-3">
+                            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i> Đúng</span>
+                            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></i> Sai</span>
+                            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></i> Đúng 1 phần</span>
+                            <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-slate-200 inline-block"></i> Chưa làm</span>
+                        </div>
+                        <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto custom-scroll pr-1">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-6 sm:p-10 text-center">
+                <div id="resultEmoji" class="text-5xl mb-3">🎉</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Hoàn thành bài ôn tập!</h2>
+                <p id="resultMessage" class="text-slate-500 mt-2 text-sm sm:text-base">Bạn đã làm rất tốt, hãy tiếp tục phát huy nhé!</p>
+
+                <!-- Score Circle -->
+                <div class="my-7 flex justify-center">
+                    <div class="w-36 h-36 rounded-full bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-600 p-1.5 shadow-lg shadow-indigo-500/25">
+                        <div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center">
+                            <span id="finalPercent" class="text-3xl font-extrabold text-indigo-700">0%</span>
+                            <span class="text-xs font-semibold text-slate-500 mt-0.5">Tỷ lệ đúng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-3 gap-3 mb-8">
+                    <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                        <div class="text-xl sm:text-2xl font-extrabold text-slate-800" id="statScore">0</div>
+                        <div class="text-xs text-slate-500 font-medium mt-0.5">Tổng điểm</div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-3.5 border border-emerald-100">
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-700" id="statCorrect">0</div>
+                        <div class="text-xs text-emerald-600 font-medium mt-0.5">Câu đúng</div>
+                    </div>
+                    <div class="bg-rose-50 rounded-2xl p-3.5 border border-rose-100">
+                        <div class="text-xl sm:text-2xl font-extrabold text-rose-700" id="statWrong">0</div>
+                        <div class="text-xs text-rose-600 font-medium mt-0.5">Câu sai / thiếu</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button id="retryWrongBtn" onclick="retryWrongQuestions()" class="hidden px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-bold text-sm shadow-md transition">
+                        Làm lại câu sai
+                    </button>
+                    <button onclick="startQuiz()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-md transition">
+                        Chơi lại bộ đề này
+                    </button>
+                    <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        Về trang chủ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Danh sách bài học
+        const LESSONS = [
+            { id: 'all', title: 'Tất cả các bài (Tổng hợp)', subtitle: 'Toàn bộ đề cương Bài 10 – Bài 16', icon: '📚' },
+            { id: 10, title: 'Bài 10', subtitle: 'Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lý', icon: '💾' },
+            { id: 11, title: 'Bài 11', subtitle: 'Cơ sở dữ liệu', icon: '🗄️' },
+            { id: 12, title: 'Bài 12', subtitle: 'Hệ quản trị CSDL và hệ CSDL', icon: '⚙️' },
+            { id: 13, title: 'Bài 13', subtitle: 'Cơ sở dữ liệu quan hệ', icon: '🔗' },
+            { id: 14, title: 'Bài 14', subtitle: 'SQL – Ngôn ngữ truy vấn có cấu trúc', icon: '💻' },
+            { id: 15, title: 'Bài 15', subtitle: 'Bảo mật và an toàn hệ CSDL', icon: '🛡️' },
+            { id: 16, title: 'Bài 16', subtitle: 'Công việc quản trị CSDL', icon: '👨‍💻' }
+        ];
+
+        // Bảng điểm minh họa cho Bài 10 Đúng/Sai Câu 1
+        const GRADE_TABLE_HTML = `
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50">
+                <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                    <thead>
+                        <tr class="bg-amber-300/80 text-slate-900 font-bold">
+                            <th class="p-2 border border-amber-400/50">STT</th>
+                            <th class="p-2 border border-amber-400/50 text-left">Họ và tên</th>
+                            <th class="p-2 border border-amber-400/50" colspan="4">ĐĐG thường xuyên</th>
+                            <th class="p-2 border border-amber-400/50">ĐĐG giữa kì</th>
+                            <th class="p-2 border border-amber-400/50">ĐĐG cuối kì</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-sky-50/70">
+                        <tr><td class="p-1.5 border border-slate-200">1</td><td class="p-1.5 border border-slate-200 text-left font-medium">Dương Hồng Anh</td><td class="p-1.5 border border-slate-200">8</td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200"></td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200">9</td><td class="p-1.5 border border-slate-200">8</td></tr>
+                        <tr><td class="p-1.5 border border-slate-200">2</td><td class="p-1.5 border border-slate-200 text-left font-medium">Lương Việt Anh</td><td class="p-1.5 border border-slate-200"></td><td class="p-1.5 border border-slate-200">5</td><td class="p-1.5 border border-slate-200">6</td><td class="p-1.5 border border-slate-200">5</td><td class="p-1.5 border border-slate-200">5</td><td class="p-1.5 border border-slate-200">5</td></tr>
+                        <tr><td class="p-1.5 border border-slate-200">3</td><td class="p-1.5 border border-slate-200 text-left font-medium">Nguyễn Kì Duyên</td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200"></td><td class="p-1.5 border border-slate-200">8</td><td class="p-1.5 border border-slate-200">0</td><td class="p-1.5 border border-slate-200">10</td><td class="p-1.5 border border-slate-200">9</td></tr>
+                        <tr><td class="p-1.5 border border-slate-200">4</td><td class="p-1.5 border border-slate-200 text-left font-medium">Bùi Quý Dương</td><td class="p-1.5 border border-slate-200">5</td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200"></td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200">6</td><td class="p-1.5 border border-slate-200">6</td></tr>
+                        <tr><td class="p-1.5 border border-slate-200">5</td><td class="p-1.5 border border-slate-200 text-left font-medium">Đỗ Hồng Dương</td><td class="p-1.5 border border-slate-200"></td><td class="p-1.5 border border-slate-200">7</td><td class="p-1.5 border border-slate-200">8</td><td class="p-1.5 border border-slate-200">6</td><td class="p-1.5 border border-slate-200">6</td><td class="p-1.5 border border-slate-200">7</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // NGÂN HÀNG CÂU HỎI ĐẦY ĐỦ (BÀI 10 - BÀI 16)
+        const QUESTION_BANK = [
+            // ================= BÀI 10 =================
+            { id: '10-m1', lesson: 10, type: 'mcq', q: 'Cập nhật dữ liệu là gì?', options: ['là xóa hết dữ liệu trong bảng số liệu của file đó đi', 'là thêm, xóa, chỉnh sửa dữ liệu', 'là trích xuất file dữ liệu từ word sang pdf', 'là biến đổi dữ liệu này sang dữ liệu khác'], answer: 1 },
+            { id: '10-m2', lesson: 10, type: 'mcq', q: 'Truy xuất dữ liệu là gì?', options: ['Tìm kiếm dữ liệu nào đó', 'Sắp xếp các dữ liệu nào đó', 'Lọc các dữ liệu nào đó', 'Cả 3 đáp án trên'], answer: 3 },
+            { id: '10-m3', lesson: 10, type: 'mcq', q: 'Để khắc phục tình trạng nhập các dữ liệu bằng tay, người ta tạo ra cái gì để nhập dữ liệu tự động?', options: ['Mã vạch chứa thông tin sản phẩm', 'Máy tính xách tay nhỏ gọn', 'Điện thoại', 'E-sim'], answer: 0 },
+            { id: '10-m4', lesson: 10, type: 'mcq', q: 'Ngôn ngữ thao tác dữ liệu bao gồm các lệnh cho phép?', options: ['Nhập, sửa, xóa dữ liệu', 'Khai báo kiểu, cấu trúc, các ràng buộc trên dữ liệu của CSDL', 'Khai thác dữ liệu như: tìm kiếm, sắp xếp, kết xuất báo cáo…', 'Câu A và C'], answer: 3 },
+            { id: '10-m5', lesson: 10, type: 'mcq', q: 'Nếu muốn quản lý một nhà hàng, một đơn vị hay một tổ chức nào đó có lượng sản phẩm lớn. Cần có …. Để giảm bớt thời gian, công sức, nhân lực và tiền bạc?', options: ['nhiều nhân viên', 'thu thập dữ liệu tự động', 'giải nén dữ liệu bị động', 'quản lý chi tiêu'], answer: 1 },
+            { id: '10-m6', lesson: 10, type: 'mcq', q: 'Tại sao cần cập nhật dữ liệu thường xuyên?', options: ['để nắm bắt, quản lý, theo dõi và xử lý kịp thời các thông tin về dữ liệu', 'để thay đổi dữ liệu', 'dễ dàng xóa dữ liệu mới đi', 'để bán hàng tốt hơn'], answer: 0 },
+            { id: '10-m7', lesson: 10, type: 'mcq', q: 'Điểm chuyên cần và kiểm tra của học sinh cần phải?', options: ['Cập nhật và thay đổi theo đợt', 'Ngày nào cũng cập nhật', 'Không cần thay đổi hay cập nhật', 'Cả B và C đúng'], answer: 0 },
+            { id: '10-m8', lesson: 10, type: 'mcq', q: 'Dữ liệu của nơi nào sau đây cần phải cập nhật hàng ngày?', options: ['Tất cả các đáp án', 'Cửa hàng tiện lợi', 'Bệnh viện', 'Công ty điện lực'], answer: 0 },
+            { id: '10-m9', lesson: 10, type: 'mcq', q: 'Vì không thể kiểm soát chính xác lượng hàng bán ra và lượng hàng tồn đọng bằng cách thủ công, nên công ty A đã sử dụng biện pháp quét mã vạch. Mã vạch này là gì mà tiện lợi đến vậy?', options: ['Là mã của sản phẩm, quốc gia sản xuất chứa đầy đủ thông tin của sản phẩm đó', 'Chỉ là đồ trang trí của nhà sản xuất', 'Là nơi thanh toán tiền nhanh chóng', 'Tất cả đều đúng'], answer: 0 },
+            { id: '10-m10', lesson: 10, type: 'mcq', q: 'Để biết được số lượng thuốc đã bán ra trong tháng 3 và tháng 5 nhà thuốc cần sử dụng dữ liệu tổng hợp và sau đó?', options: ['Xóa các dữ liệu các tháng trước chỉ để 2 tháng cần tìm', 'Nhập riêng từ dữ liệu cho tháng', 'Truy xuất dữ liệu và khai thác thông tin', 'Sao lưu dữ liệu đó thành mục mới'], answer: 2 },
+            { id: '10-m11', lesson: 10, type: 'mcq', q: 'Ở các trạm bán xăng người ta thu thập dữ liệu bằng cách nào?', options: ['Các trạm bơm xăng đều có người bán, người này sẽ nhớ mình bán bao nhiêu xăng', 'Ở các trạm xăng đều có đồng hồ hiển thị số lượng xăng bán, số lượng tiền thu về', 'Người ta ghi chép lại toàn bộ những người đến mua xăng và số xăng đã bán', 'Sử dụng camera để quan sát'], answer: 1 },
+            { id: '10-m12', lesson: 10, type: 'mcq', q: 'Việc truy xuất dữ liệu điểm thi học kỳ của một lớp sẽ được làm như thế nào?', options: ['Lập danh sách số học sinh có điểm thi dưới trung bình', 'Lập danh sách số học sinh có điểm thi Từ trung bình đến khá', 'Tất cả đều đúng', 'Lập danh sách số học sinh có điểm thi giỏi'], answer: 2 },
+            { id: '10-m13', lesson: 10, type: 'mcq', q: 'Thao tác nào sau đây KHÔNG phải là thao tác cập nhật dữ liệu?', options: ['Nhập dữ liệu ban đầu', 'Sửa những dữ liệu chưa phù hợp', 'Thêm bản ghi', 'Sao chép cơ sở dữ liệu thành bản sao dự phòng'], answer: 3 },
+            {
+                id: '10-tf1', lesson: 10, type: 'tf',
+                q: 'Cho bảng điểm môn Toán của lớp 11A học kì I:',
+                extraHtml: GRADE_TABLE_HTML,
+                items: [
+                    { text: 'a. Việc đưa ra danh sách điểm thường xuyên của học sinh là truy xuất dữ liệu.', answer: true },
+                    { text: 'b. Việc đưa ra danh sách điểm thường xuyên của học sinh là khai thác thông tin.', answer: false },
+                    { text: 'c. Việc tính điểm TB học kỳ của học sinh là truy xuất dữ liệu.', answer: false },
+                    { text: 'd. Việc tính điểm TB học kỳ của học sinh là khai thác thông tin.', answer: true }
+                ]
+            },
+            {
+                id: '10-tf2', lesson: 10, type: 'tf',
+                q: 'Dưới đây là các ví dụ cho việc thu thập dữ liệu tự động:',
+                items: [
+                    { text: 'a. Ở siêu thị, khi thanh toán, nhân viên sẽ dùng máy quét mã vạch trên sản phẩm để lấy thông tin thanh toán.', answer: true },
+                    { text: 'b. Người bán thịt cân thịt bằng cân điện tử sau đó dùng công thức tính tiền: khối lượng thịt (kg) * giá thịt (đồng/kg).', answer: false },
+                    { text: 'c. Cô giáo cho học sinh làm bài trắc nghiệm trên form, hệ thống tự động tính điểm và đưa ra tổng quan về bài kiểm tra của cả lớp.', answer: true },
+                    { text: 'd. Mendel nghiên cứu di truyền bằng cách ghi lại số liệu các phép lai và thực hiện các phép tính, phân tích trên giấy.', answer: false }
+                ]
+            },
+            {
+                id: '10-tf3', lesson: 10, type: 'tf',
+                q: 'Dưới đây là các phép so sánh sơ bộ về thao tác truy xuất dữ liệu và khai thác thông tin.',
+                items: [
+                    { text: 'a. Trên cùng một dữ liệu, người dùng đồng thời có thể truy xuất dữ liệu và khai thác thông tin.', answer: true },
+                    { text: 'b. Truy xuất dữ liệu là đưa ra cho người xem những thông tin có sẵn, còn khai thác thông tin là thực hiện các phép tính biến đổi thông tin đó.', answer: true },
+                    { text: 'c. Trên cùng một dữ liệu, chỉ có thể thực hiện một phương thức truy xuất hoặc khai thác.', answer: false },
+                    { text: 'd. Truy xuất và khai thác chỉ là tên gọi khác nhau của cùng một phương pháp.', answer: false }
+                ]
+            },
+
+            // ================= BÀI 11 =================
+            { id: '11-m1', lesson: 11, type: 'mcq', q: 'Tính chất nào sau đây là tính chất quan trọng của CSDL?', options: ['Tính dư thừa dữ liệu', 'Tính toàn vẹn dữ liệu', 'Tính phụ thuộc phần mềm', 'Tính phụ thuộc phần mềm và dữ liệu'], answer: 1 },
+            { id: '11-m2', lesson: 11, type: 'mcq', q: 'Tính không dư thừa trong cơ sở dữ liệu là gì?', options: ['Là việc đảm bảo rằng không có thông tin lặp lại hoặc không cần thiết trong cơ sở dữ liệu', 'Là việc đảm bảo rằng không có dữ liệu bị xóa hoặc không cần thiết trong cơ sở dữ liệu', 'Là việc đảm bảo rằng không có thông tin bị sao chép hoặc không cần thiết trong cơ sở dữ liệu', 'Là không lưu trữ tất cả dữ liệu ở cùng một nơi'], answer: 0 },
+            { id: '11-m3', lesson: 11, type: 'mcq', q: 'Tính độc lập dữ liệu trong CSDL là gì?', options: ['Khả năng phần mềm không cần cập nhật khi thay đổi dữ liệu', 'Khả năng dữ liệu không phụ thuộc vào bất kỳ phần mềm nào', 'Dữ liệu có thể được lưu trữ trên nhiều hệ thống khác nhau', 'Dữ liệu chỉ có thể được truy cập từ một chương trình duy nhất'], answer: 0 },
+            { id: '11-m4', lesson: 11, type: 'mcq', q: 'Trong CSDL, tính bảo mật có nghĩa là:', options: ['Chỉ có một người được phép xem dữ liệu', 'Mọi người đều có quyền truy cập dữ liệu', 'Dữ liệu được bảo vệ khỏi truy cập trái phép và sửa đổi không hợp lệ', 'Dữ liệu không bao giờ được thay đổi'], answer: 2 },
+            { id: '11-m5', lesson: 11, type: 'mcq', q: 'Khi cập nhật CSDL, đảm bảo tính toàn vẹn dữ liệu có nghĩa là:', options: ['Các giá trị dữ liệu phải tuân theo các quy tắc nhất định', 'Dữ liệu không bao giờ được thay đổi', 'Chỉ một người có thể thay đổi dữ liệu cùng một lúc', 'Không cho phép người dùng truy cập dữ liệu cùng lúc'], answer: 0 },
+            { id: '11-m6', lesson: 11, type: 'mcq', q: 'Trong CSDL, khi có sự cố trong quá trình cập nhật dữ liệu, tính nhất quán đảm bảo rằng:', options: ['Dữ liệu vẫn được cập nhật đúng cách, ngay cả khi có sự cố', 'Dữ liệu bị xóa nếu gặp sự cố', 'Phần mềm sẽ tự động khôi phục dữ liệu', 'Người dùng phải cập nhật lại toàn bộ dữ liệu từ đầu'], answer: 0 },
+            { id: '11-m7', lesson: 11, type: 'mcq', q: 'Các thành phần cần có của phần mềm thường được gọi là?', options: ['Các thiết bị phần mềm', 'Các mô đun phần mềm', 'Các thành phần phần mềm', 'Đáp án khác'], answer: 1 },
+            { id: '11-m8', lesson: 11, type: 'mcq', q: 'Khi viết mô đun phần mềm thì người lập trình phải?', options: ['Biết sử dụng dữ liệu', 'Biết phân loại dữ liệu', 'Biết cấu trúc của các tệp dữ liệu', 'Biết lưu dữ liệu'], answer: 2 },
+            { id: '11-m9', lesson: 11, type: 'mcq', q: 'Cần tiến hành cập nhật hồ sơ học sinh của nhà trường trong các trường hợp nào sau đây?', options: ['Một học sinh mới chuyển từ trường khác đến; thông tin về ngày sinh của một học sinh bị sai', 'Sắp xếp danh sách học sinh theo thứ tự tăng dần của tên', 'Tìm học sinh có điểm môn toán cao nhất khối', 'Tính tỉ lệ học sinh trên trung bình môn Tin của từng lớp'], answer: 0 },
+            { id: '11-m10', lesson: 11, type: 'mcq', q: 'Tại sao cần tổ chức lưu trữ dữ liệu độc lập với phần mềm?', options: ['đảm bảo dễ dàng chia sẻ', 'dễ dàng bảo trì phát triển', 'hạn chế tối đa việc dữ liệu lặp lại, gây dư thừa dữ liệu và hỗ trợ đảm bảo tính nhất quán dữ liệu', 'Tất cả các đáp án'], answer: 3 },
+            { id: '11-m11', lesson: 11, type: 'mcq', q: 'Ưu điểm cơ sở dữ liệu?', options: ['Giảm dư thừa, nhất quán và toàn vẹn của dữ liệu', 'Các thuộc tính được mô tả trong nhiều tệp dữ liệu khác nhau', 'Khả năng xuất hiện mâu thuẫn và không nhất quán dữ liệu', 'Xuất hiện dị thường thông tin'], answer: 0 },
+            {
+                id: '11-tf1', lesson: 11, type: 'tf',
+                q: 'Cho biết các nhận định sau về tính độc lập dữ liệu đúng hay sai?',
+                items: [
+                    { text: 'a. Khi phần mềm phải sửa đổi mỗi khi thay đổi dữ liệu, chứng tỏ thiếu tính độc lập dữ liệu.', answer: true },
+                    { text: 'b. Tính độc lập dữ liệu giúp giảm công sức sửa phần mềm khi thay đổi cấu trúc lưu trữ.', answer: true },
+                    { text: 'c. Cần viết chương trình thật chi tiết theo từng dòng dữ liệu để đảm bảo tính độc lập.', answer: false },
+                    { text: 'd. CSDL được thiết kế có tính độc lập cao sẽ dễ dàng thích ứng với các thay đổi về nội dung và cấu trúc.', answer: true }
+                ]
+            },
+            {
+                id: '11-tf2', lesson: 11, type: 'tf',
+                q: 'Cho biết các nhận định sau về tổ chức và lưu trữ dữ liệu đúng hay sai?',
+                items: [
+                    { text: 'a. Việc lưu dữ liệu theo cấu trúc hàng – cột rõ ràng sẽ thuận tiện hơn cho xử lý và truy xuất.', answer: true },
+                    { text: 'b. Khi lưu trữ dữ liệu cần ghi lại đầy đủ dữ liệu đã có ở nhiều bảng để đảm bảo an toàn khi mất dữ liệu gốc.', answer: false },
+                    { text: 'c. Dữ liệu có thể suy ra từ bảng điểm môn học (như điểm trung bình) thì không cần lưu trữ thêm.', answer: true },
+                    { text: 'd. Mỗi dòng dữ liệu cần tuân theo định dạng thống nhất để các mô đun phần mềm dễ xử lý.', answer: true }
+                ]
+            },
+            {
+                id: '11-tf3', lesson: 11, type: 'tf',
+                q: 'Cho biết các nhận định sau về phân quyền và bảo mật đúng hay sai?',
+                items: [
+                    { text: 'a. Trong bài toán quản lý điểm, không cần phân quyền truy cập vì giáo viên nào cũng có quyền chỉnh sửa điểm học sinh.', answer: false },
+                    { text: 'b. Cơ chế phân quyền phù hợp giúp đảm bảo tính bảo mật cho dữ liệu CSDL.', answer: true },
+                    { text: 'c. Việc sao lưu định kỳ giúp dữ liệu không bị mất khi xảy ra sự cố.', answer: true },
+                    { text: 'd. Bảo mật dữ liệu chỉ cần thiết với ngân hàng, không cần thiết với điểm số học sinh.', answer: false }
+                ]
+            },
+            {
+                id: '11-tf4', lesson: 11, type: 'tf',
+                q: 'Cho biết các nhận định sau về tính toàn vẹn dữ liệu đúng hay sai?',
+                items: [
+                    { text: 'a. Điểm âm hoặc lớn hơn 10 nếu được nhập vào sẽ làm sai lệch thông tin và vi phạm tính toàn vẹn.', answer: true },
+                    { text: 'b. Các ràng buộc kiểu dữ liệu và giới hạn giá trị giúp đảm bảo tính toàn vẹn trong CSDL.', answer: true },
+                    { text: 'c. Mọi giá trị dữ liệu trong bảng đều hợp lệ miễn là người dùng nhập đúng định dạng.', answer: false },
+                    { text: 'd. CSDL có tính toàn vẹn cao sẽ giúp dữ liệu phản ánh đúng thực tế và giảm lỗi nhập liệu.', answer: true }
+                ]
+            },
+
+            // ================= BÀI 12 =================
+            { id: '12-m1', lesson: 12, type: 'mcq', q: 'Hệ quản trị cơ sở dữ liệu (QTCSDL) là?', options: ['Phần mềm cung cấp phương thức để bảo trì, cập nhật và truy xuất dữ liệu của CSDL, bảo mật và an toàn dữ liệu', 'Phần mềm cung cấp phương thức để lưu trữ, cập nhật và truy xuất dữ liệu của CSDL, bảo mật và an toàn dữ liệu', 'Phần mềm cung cấp phương thức để phân tán, cập nhật và truy xuất dữ liệu của CSDL, bảo mật và an toàn dữ liệu', 'Phần mềm cung cấp phương thức để kiểm soát, cập nhật và truy xuất dữ liệu của CSDL, bảo mật và an toàn dữ liệu'], answer: 1 },
+            { id: '12-m2', lesson: 12, type: 'mcq', q: 'Hệ QTCSDL có mấy chức năng?', options: ['1', '4', '2', '3'], answer: 3 },
+            { id: '12-m3', lesson: 12, type: 'mcq', q: 'Phần mềm ứng dụng CSDL là?', options: ['Phần mềm được xây dựng tương tác với hệ QTCSDL nhằm mục đích hỗ trợ người dùng khai thác thông tin từ CSDL một cách thuận tiện theo các yêu cầu xác định', 'Phần mềm được xây dựng tương tác với hệ QTCSDL nhằm mục đích hỗ trợ người dùng khai thác thông tin từ CSDL một cách bất tiện theo các yêu cầu xác định', 'Phần mềm được xây dựng đối kháng với hệ QTCSDL nhằm mục đích hỗ trợ người dùng khai thác thông tin từ CSDL một cách thuận tiện theo các yêu cầu xác định', 'Phần mềm được xây dựng tương tác với hệ QTCSDL nhằm mục đích đánh giá người dùng khai thác thông tin từ CSDL một cách thuận tiện theo các yêu cầu xác định'], answer: 0 },
+            { id: '12-m4', lesson: 12, type: 'mcq', q: 'Một hệ cơ sở dữ liệu có mấy thành phần?', options: ['4', '2', '1', '3'], answer: 3 },
+            { id: '12-m5', lesson: 12, type: 'mcq', q: 'Hệ CSDL tập trung là?', options: ['CSDL được lưu trữ phân tán trên nhiều máy tính', 'CSDL được lưu trữ tập trung trên một máy tính', 'CSDL được lưu trữ tập trung trên nhiều máy tính', 'CSDL được lưu trữ phân tán trên một máy tính'], answer: 1 },
+            { id: '12-m6', lesson: 12, type: 'mcq', q: 'CSDL phân tán là gì?', options: ['Tập hợp dữ liệu được tập trung trên các trạm khác nhau của một mạng máy tính', 'Tập hợp dữ liệu được phân tán trên các trạm khác nhau của một mạng máy tính', 'Tập hợp dữ liệu được phân tán trên một trạm của một mạng máy tính', 'Tập hợp dữ liệu được phân tán trên một trạm khác nhau của hai mạng máy tính'], answer: 1 },
+            { id: '12-m7', lesson: 12, type: 'mcq', q: 'Ứng dụng cục bộ là?', options: ['Ứng dụng chạy tại một trạm và chỉ sử dụng dữ liệu cục bộ của trạm này để cho ra kết quả cuối cùng', 'Ứng dụng chạy tại nhiều trạm và chỉ sử dụng dữ liệu cục bộ của trạm này để cho ra kết quả cuối cùng', 'Ứng dụng chạy tại một trạm và chỉ sử dụng dữ liệu cục bộ của trạm này để cho ra kết quả đầu tiên', 'Ứng dụng chạy tại ba trạm và không sử dụng dữ liệu cục bộ của trạm này để cho ra kết quả cuối cùng'], answer: 0 },
+            { id: '12-m8', lesson: 12, type: 'mcq', q: 'Ứng dụng toàn cục là?', options: ['Ứng dụng chạy tại hai trạm và sử dụng dữ liệu của một trạm để cho ra kết quả cuối cùng', 'Ứng dụng chạy tại một trạm và sử dụng dữ liệu của ít nhất hai trạm để cho ra kết quả cuối cùng', 'Ứng dụng chạy tại một trạm và sử dụng dữ liệu của một trạm để cho ra kết quả cuối cùng', 'Ứng dụng chạy tại nhiều trạm và sử dụng dữ liệu của ít nhất một trạm để cho ra kết quả cuối cùng'], answer: 1 },
+            { id: '12-m9', lesson: 12, type: 'mcq', q: 'Hệ CSDL tập trung và hệ CSDL phân tán thì hệ nào khó thiết kế hơn?', options: ['Không so sánh được', 'Hai hệ đều khó như nhau', 'Hệ CSDL tập trung', 'Hệ CSDL phân tán'], answer: 3 },
+            { id: '12-m10', lesson: 12, type: 'mcq', q: 'Khi có nhiều người truy cập đồng thời được vào CSDL thì điều gì sẽ xảy ra?', options: ['Tranh chấp dữ liệu', 'Đánh mất tài nguyên', 'Đứt nguồn cấp', 'Sai lệch thông tin'], answer: 0 },
+            { id: '12-m11', lesson: 12, type: 'mcq', q: 'Thành phần có nhiệm vụ chính là thực hiện các nhiệm vụ tính toán, xử lý dữ liệu được gọi là?', options: ['Phần khách', 'Phần chủ', 'Phần trung gian', 'Phần ngoại biên'], answer: 1 },
+            { id: '12-m12', lesson: 12, type: 'mcq', q: 'Những hệ CSDL lớn, dùng cho các tổ chức lớn được tổ chức dưới dạng hệ CSDL nào?', options: ['Phân tán', 'Tập trung', 'Cục bộ', 'Toàn bộ'], answer: 0 },
+            { id: '12-m13', lesson: 12, type: 'mcq', q: 'Những nhiệm vụ nào dưới đây không thuộc nhiệm vụ của công cụ kiểm soát, điều khiển truy cập vào CSDL?', options: ['Duy trì tính nhất quán của CSDL', 'Cập nhật (thêm, sửa, xóa dữ liệu)', 'Khôi phục CSDL khi có sự cố', 'Phát hiện và ngăn chặn sự truy cập không được phép'], answer: 1 },
+            { id: '12-m14', lesson: 12, type: 'mcq', q: 'Ngôn ngữ định nghĩa dữ liệu bao gồm các lệnh cho phép?', options: ['Đảm bảo tính độc lập dữ liệu', 'Khai báo kiểu dữ liệu, cấu trúc dữ liệu và các ràng buộc trên dữ liệu của CSDL', 'Mô tả các đối tượng được lưu trữ trong CSDL', 'Khai báo kiểu dữ liệu của CSDL'], answer: 1 },
+            { id: '12-m15', lesson: 12, type: 'mcq', q: 'Một hệ quản trị CSDL không có chức năng nào trong các chức năng dưới đây?', options: ['Cung cấp môi trường tạo lập CSDL', 'Cung cấp môi trường cập nhật và khai thác dữ liệu', 'Cung cấp công cụ quản lí bộ nhớ', 'Cung cấp công cụ kiểm soát, điều khiển truy cập vào CSDL'], answer: 2 },
+            { id: '12-m16', lesson: 12, type: 'mcq', q: 'Chọn câu trả lời chính xác?', options: ['Hệ quản trị CSDL là một bộ phận của ngôn ngữ CSDL, đóng vai trò chương trình dịch cho ngôn ngữ CSDL', 'Người lập trình ứng dụng không được phép đồng thời là người quản trị hệ thống vì như vậy vi phạm quy tắc an toàn và bảo mật', 'Hệ quản trị CSDL hoạt động độc lập, không phụ thuộc vào hệ điều hành', 'Người quản trị CSDL phải hiểu biết'], answer: 1 },
+            { id: '12-m17', lesson: 12, type: 'mcq', q: 'Hệ quản trị CSDL - HQTCSDL (DataBase Management System - DBMS) là?', options: ['Hệ điều hành', 'Các phần mềm hệ thống', 'Phần mềm điều khiển các chiến lược truy nhập CSDL', 'Các phần mềm ứng dụng'], answer: 2 },
+            {
+                id: '12-tf1', lesson: 12, type: 'tf',
+                q: 'Nhận xét về vai trò và chức năng của hệ QTCSDL:',
+                items: [
+                    { text: 'a. Hệ QTCSDL chỉ dùng để tạo lập và chỉnh sửa dữ liệu, không có vai trò trong truy xuất.', answer: false },
+                    { text: 'b. Hệ QTCSDL hỗ trợ người dùng cập nhật, xoá, thêm dữ liệu và kiểm tra tính đúng đắn.', answer: true },
+                    { text: 'c. Hệ QTCSDL cung cấp công cụ sao lưu dữ liệu để phòng ngừa mất mát.', answer: true },
+                    { text: 'd. Người dùng luôn cần viết chương trình mới để truy xuất dữ liệu từ hệ QTCSDL.', answer: false }
+                ]
+            },
+            {
+                id: '12-tf2', lesson: 12, type: 'tf',
+                q: 'Nhận định liên quan đến hệ CSDL tập trung:',
+                items: [
+                    { text: 'a. Dễ quản lý, ít tốn chi phí duy trì.', answer: true },
+                    { text: 'b. Việc mở rộng hệ thống phức tạp hơn so với hệ phân tán.', answer: false },
+                    { text: 'c. Không thể xảy ra lỗi nhất quán dữ liệu.', answer: false },
+                    { text: 'd. Tất cả dữ liệu được sao chép ra các máy trạm để xử lý.', answer: false }
+                ]
+            },
+            {
+                id: '12-tf3', lesson: 12, type: 'tf',
+                q: 'Phát biểu về hệ cơ sở dữ liệu phân tán:',
+                items: [
+                    { text: 'a. Mỗi trạm dữ liệu đều chứa toàn bộ dữ liệu của hệ thống.', answer: false },
+                    { text: 'b. Dễ mở rộng và tăng tính sẵn sàng khi một trạm gặp sự cố.', answer: true },
+                    { text: 'c. Tốn kém hơn trong việc thiết kế, triển khai và bảo mật.', answer: true },
+                    { text: 'd. Chỉ phù hợp cho các hệ thống đơn giản, ít người dùng.', answer: false }
+                ]
+            },
+
+            // ================= BÀI 13 =================
+            { id: '13-m1', lesson: 13, type: 'mcq', q: 'Cơ sở dữ liệu (CSDL) quan hệ là?', options: ['Là CSDL lưu trữ dưới dạng các bảng có không quan hệ với nhau', 'Là CSDL lưu trữ dưới dạng các bảng có quan hệ với nhau', 'Giống hệt với CSDL phân tán', 'Là CSDL phân tích dưới dạng các bảng có quan hệ với nhau'], answer: 1 },
+            { id: '13-m2', lesson: 13, type: 'mcq', q: 'Bản ghi là?', options: ['Tập hợp các thông tin về nhiều đối tượng cụ thể được quản lý trong file', 'Tập hợp các thông tin về nhiều đối tượng cụ thể được quản lý trong bảng', 'Tập hợp các thông tin về một đối tượng không cụ thể được quản lý trong bảng', 'Tập hợp các thông tin về một đối tượng cụ thể được quản lý trong bảng'], answer: 3 },
+            { id: '13-m3', lesson: 13, type: 'mcq', q: 'Trường thể hiện cái gì?', options: ['Thuộc tính của đối tượng', 'Chức năng của đối tượng', 'Khả năng phân tán của đối tượng', 'Khả năng lưu của đối tượng'], answer: 0 },
+            { id: '13-m4', lesson: 13, type: 'mcq', q: 'Một bảng có thể có bao nhiêu khóa?', options: ['4', '2', '1', 'Nhiều khóa'], answer: 3 },
+            { id: '13-m5', lesson: 13, type: 'mcq', q: 'Kết quả của các thao tác dữ liệu là?', options: ['Một biểu thức', 'Một quan hệ', 'Một File', 'Nhiều quan hệ'], answer: 1 },
+            { id: '13-m6', lesson: 13, type: 'mcq', q: 'CSDL quan hệ có hai loại khóa là?', options: ['Khóa chính, khóa phụ', 'Khóa chính, khóa ngoài', 'Khóa trong, khóa ngoài', 'Khóa trong, khóa phụ'], answer: 1 },
+            { id: '13-m7', lesson: 13, type: 'mcq', q: 'Liên kết dữ liệu là?', options: ['Sử dụng khóa ngoài của bảng để thực hiện ghép nối dữ liệu hai bảng với nhau', 'Sử dụng khóa chính của bảng để thực hiện ghép nối dữ liệu hai cột với nhau', 'Sử dụng khóa ngoài của bảng để thực hiện ghép nối dữ liệu hai hàng với nhau', 'Sử dụng khóa chính của bảng để thực hiện ghép nối dữ liệu hai bảng với nhau'], answer: 0 },
+            { id: '13-m8', lesson: 13, type: 'mcq', q: 'Việc xác định kiểu dữ liệu của các trường có mục đích gì?', options: ['Biết thông tin của dữ liệu', 'Biết người dùng là ai', 'Hạn chế việc lãng phí dung lượng dữ liệu, kiểm soát tính đúng đắn về logic của dữ liệu được nhập vào bảng', 'Biết rõ nguồn gốc của dữ liệu và kiểm soát người dùng'], answer: 2 },
+            { id: '13-m9', lesson: 13, type: 'mcq', q: 'Kiểu dữ liệu của mỗi trường là?', options: ['Không xác định được', 'Lúc cùng lúc khác', 'Khác nhau hoàn toàn', 'Cùng một kiểu'], answer: 3 },
+            { id: '13-m10', lesson: 13, type: 'mcq', q: 'Khóa ngoài là?', options: ['Là trường hoặc nhóm trường ở bảng này được làm khóa chính ở bảng khác', 'Là trường hoặc nhóm trường ở bảng này được làm khóa ngoài ở bảng khác', 'Là trường hoặc nhóm trường ở bảng này được làm trường ở bảng khác', 'Không có đáp án đúng'], answer: 0 },
+            { id: '13-m11', lesson: 13, type: 'mcq', q: 'Trong mô hình cơ sở dữ liệu quan hệ thì?', options: ['Thứ tự của các cột là quan trọng', 'Thứ tự của các cột là không quan trọng', 'Thứ tự của các hàng là không quan trọng', 'Thứ tự của các hàng là quan trọng'], answer: 2 },
+            { id: '13-m12', lesson: 13, type: 'mcq', q: 'Thuật ngữ “thuộc tính” dùng trong hệ CSDL quan hệ là để chỉ đối tượng:', options: ['Kiểu dữ liệu của một thuộc tính', 'Bảng', 'Hàng', 'Cột'], answer: 3 },
+            { id: '13-m13', lesson: 13, type: 'mcq', q: 'Trong mô hình dữ liệu quan hệ, về mặt cấu trúc thì dữ liệu được thể hiện trong các?', options: ['Cột (Field)', 'Hàng (Record)', 'Bảng (Table)', 'Báo cáo (Report)'], answer: 2 },
+            { id: '13-m14', lesson: 13, type: 'mcq', q: 'Khẳng định nào là sai khi nói về khoá?', options: ['Khoá là tập hợp tất cả các thuộc tính trong bảng để phân biệt được các cá thể', 'Khoá là tập hợp tất cả các thuộc tính vừa đủ để phân biệt được các cá thể', 'Khoá chỉ là một thuộc tính trong bảng được chọn làm khoá', 'Khoá phải là các trường STT'], answer: 3 },
+            { id: '13-m15', lesson: 13, type: 'mcq', q: 'Giả sử một bảng có 2 trường SOBH (số bảo hiểm) và HOTEN (họ tên) thì nên chọn trường SOBH làm khoá chính hơn vì?', options: ['Trường SOBH đứng trước trường HOTEN', 'Trường SOBH là kiểu số, trong khi đó trường HOTEN không phải là kiểu số', 'Trường SOBH là duy nhất, trong khi đó trường HOTEN không phải là duy nhất', 'Trường SOBH là trường ngắn hơn'], answer: 2 },
+            {
+                id: '13-tf1', lesson: 13, type: 'tf',
+                q: 'Cơ sở dữ liệu quan hệ lưu trữ dữ liệu dưới dạng các bảng có quan hệ với nhau:',
+                items: [
+                    { text: 'a. CSDL quan hệ tổ chức dữ liệu dưới dạng bảng, trong đó các hàng và cột được gọi lần lượt là bản ghi và trường.', answer: true },
+                    { text: 'b. Mỗi hàng trong bảng CSDL quan hệ đại diện cho một đối tượng dữ liệu, và các cột đại diện cho các thuộc tính của đối tượng đó.', answer: true },
+                    { text: 'c. Các bảng trong CSDL quan hệ không cần phải có thuộc tính chung để có thể liên kết với nhau.', answer: false },
+                    { text: 'd. Dữ liệu trong CSDL quan hệ có thể được tổ chức một cách phi cấu trúc để phù hợp với nhiều kiểu lưu trữ khác nhau.', answer: false }
+                ]
+            },
+            {
+                id: '13-tf2', lesson: 13, type: 'tf',
+                q: 'Khóa chính và khóa ngoài:',
+                items: [
+                    { text: 'a. Khóa chính là một trường hoặc nhóm trường trong bảng mà giá trị của chúng không trùng lặp giữa các bản ghi.', answer: true },
+                    { text: 'b. Mỗi bảng trong CSDL quan hệ có thể có nhiều khóa chính để xác định các bản ghi khác nhau.', answer: false },
+                    { text: 'c. Khóa ngoài của một bảng có thể được sử dụng để liên kết dữ liệu giữa các bảng khác nhau trong CSDL.', answer: true },
+                    { text: 'd. Sử dụng khóa ngoài để liên kết bảng giúp tạo ra các bảng mới với thông tin tổng hợp từ nhiều bảng khác nhau.', answer: true }
+                ]
+            },
+            {
+                id: '13-tf3', lesson: 13, type: 'tf',
+                q: 'Liên kết dữ liệu trong CSDL quan hệ:',
+                items: [
+                    { text: 'a. Khóa ngoài chỉ có thể được sử dụng để liên kết các bảng có cùng số lượng trường và bản ghi.', answer: false },
+                    { text: 'b. Liên kết dữ liệu giữa các bảng giúp tổng hợp thông tin từ nhiều nguồn khác nhau trong CSDL quan hệ.', answer: true },
+                    { text: 'c. Một bảng có thể được liên kết với nhiều bảng khác trong CSDL thông qua việc sử dụng khóa ngoài.', answer: true },
+                    { text: 'd. Liên kết dữ liệu không ảnh hưởng đến khả năng truy xuất thông tin của các bảng trong CSDL quan hệ.', answer: false }
+                ]
+            },
+
+            // ================= BÀI 14 =================
+            { id: '14-m1', lesson: 14, type: 'mcq', q: 'SQL có mấy thành phần?', options: ['4', '3', '2', '1'], answer: 1 },
+            { id: '14-m2', lesson: 14, type: 'mcq', q: 'DDL là gì?', options: ['Ngôn ngữ xóa bỏ dữ liệu', 'Ngôn ngữ hình thành dữ liệu', 'Ngôn ngữ trích xuất dữ liệu', 'Ngôn ngữ định nghĩa dữ liệu'], answer: 3 },
+            { id: '14-m3', lesson: 14, type: 'mcq', q: 'DML là gì?', options: ['Ngôn ngữ thao tác dữ liệu', 'Ngôn ngữ bác bỏ dữ liệu', 'Ngôn ngữ trích xuất dữ liệu', 'Ngôn ngữ sao lưu dữ liệu'], answer: 0 },
+            { id: '14-m4', lesson: 14, type: 'mcq', q: 'DCL là gì?', options: ['Ngôn ngữ khai báo dữ liệu', 'Ngôn ngữ xóa bỏ dữ liệu', 'Ngôn ngữ trích xuất dữ liệu', 'Ngôn ngữ kiểm soát dữ liệu'], answer: 3 },
+            { id: '14-m5', lesson: 14, type: 'mcq', q: 'CREATE DATABASE là?', options: ['Một biểu thức', 'Câu truy vấn DDL', 'Câu truy vấn DCL', 'Câu truy vấn DML'], answer: 1 },
+            { id: '14-m6', lesson: 14, type: 'mcq', q: 'BOOLEAN có ý nghĩa là?', options: ['Số nguyên', 'Kiểu logic có giá trị Đúng (1) hay sai (0)', 'Khóa trong, khóa ngoài', 'Thời gian'], answer: 1 },
+            { id: '14-m7', lesson: 14, type: 'mcq', q: 'INNER JOIN là?', options: ['Câu truy xuất dữ liệu của DML', 'Câu truy xuất dữ liệu của DCL', 'Câu truy xuất dữ liệu của DDL', 'Câu truy vấn dữ liệu của DDL'], answer: 0 },
+            { id: '14-m8', lesson: 14, type: 'mcq', q: 'INNER JOIN có nghĩa là?', options: ['Liên kết các bảng theo phép toán', 'Liên kết các bảng theo điều kiện', 'Kiểm soát các bảng theo điều kiện', 'Kiểm soát các bảng theo yêu cầu'], answer: 1 },
+            { id: '14-m9', lesson: 14, type: 'mcq', q: 'Câu truy vấn cập nhật dữ liệu là?', options: ['UPDATE <tên trường> OUT <tên trường> = <giá trị>', 'UPDATE <tên trường> SET <tên trường> = <giá trị>', 'UPDATE <tên bảng> OUT <tên trường> = <giá trị>', 'UPDATE <tên bảng> SET <tên trường> = <giá trị>'], answer: 3 },
+            { id: '14-m10', lesson: 14, type: 'mcq', q: 'PRIMARY KEY là?', options: ['Khai báo khóa chính', 'Khai báo khóa phụ', 'Đặt làm khóa chính', 'Đặt làm khóa phụ'], answer: 0 },
+            { id: '14-m11', lesson: 14, type: 'mcq', q: 'FOREIGN KEY … REFERENCES…?', options: ['Khai báo khóa trong', 'Khai báo khóa ngoài', 'Ngắt dữ liệu khóa ngoài', 'Ngắt dữ liệu khóa trong'], answer: 1 },
+            { id: '14-m12', lesson: 14, type: 'mcq', q: 'WHERE là câu?', options: ['Truy xuất dữ liệu', 'Truy vấn dữ liệu', 'Tham vấn dữ liệu', 'Cập nhật dữ liệu'], answer: 0 },
+            {
+                id: '14-tf1', lesson: 14, type: 'tf',
+                q: 'Nhận xét về Lập trình truy xuất dữ liệu:',
+                items: [
+                    { text: 'a. Lập trình truy xuất dữ liệu trực tiếp bằng ngôn ngữ lập trình được gọi là lập trình theo thủ tục.', answer: true },
+                    { text: 'b. Người lập trình không cần phải biết chi tiết cấu trúc tệp dữ liệu khi lập trình truy xuất dữ liệu trực tiếp.', answer: false },
+                    { text: 'c. Mỗi yêu cầu truy xuất dữ liệu khác nhau phải xây dựng thuật toán và lặp lại quá trình truy xuất.', answer: true },
+                    { text: 'd. Lập trình truy xuất dữ liệu trực tiếp bằng ngôn ngữ lập trình giúp tiết kiệm thời gian và công sức hơn so với sử dụng ngôn ngữ truy vấn có cấu trúc.', answer: false }
+                ]
+            },
+            {
+                id: '14-tf2', lesson: 14, type: 'tf',
+                q: 'Nhận xét về Ngôn ngữ truy vấn có cấu trúc (SQL):',
+                items: [
+                    { text: 'a. SQL được phát triển từ những năm 1970 và hiện nay được hầu hết các hệ QTCSDL hỗ trợ.', answer: true },
+                    { text: 'b. Ngôn ngữ truy vấn có cấu trúc yêu cầu người dùng phải biết cách xây dựng thuật toán để truy xuất dữ liệu.', answer: false },
+                    { text: 'c. SQL bao gồm ba thành phần chính: DDL, DML, và DCL.', answer: true },
+                    { text: 'd. Sử dụng SQL giúp người dùng truy xuất dữ liệu một cách hiệu quả mà không cần lập trình phức tạp.', answer: true }
+                ]
+            },
+            {
+                id: '14-tf3', lesson: 14, type: 'tf',
+                q: 'Khởi tạo cơ sở dữ liệu và bảng dữ liệu trong SQL:',
+                items: [
+                    { text: 'a. Câu truy vấn CREATE DATABASE được sử dụng để tạo một cơ sở dữ liệu mới.', answer: true },
+                    { text: 'b. Tên cơ sở dữ liệu và tên bảng trong SQL có thể chứa ký tự trống và các ký tự đặc biệt.', answer: false },
+                    { text: 'c. Để tạo bảng dữ liệu, có thể sử dụng câu truy vấn CREATE TABLE với danh sách các tên trường và kiểu dữ liệu tương ứng.', answer: true },
+                    { text: 'd. ALTER TABLE là câu truy vấn được sử dụng để thay đổi cấu trúc của bảng, bao gồm thêm khóa chính hoặc khóa ngoài.', answer: true }
+                ]
+            },
+            {
+                id: '14-tf4', lesson: 14, type: 'tf',
+                q: 'Sử dụng câu truy vấn SELECT trong SQL:',
+                items: [
+                    { text: 'a. Mệnh đề WHERE trong câu truy vấn SELECT được sử dụng để lọc các bản ghi dựa trên điều kiện cụ thể.', answer: true },
+                    { text: 'b. Câu truy vấn SELECT không thể sử dụng để sắp xếp các bản ghi theo một thứ tự cụ thể.', answer: false },
+                    { text: 'c. Mệnh đề ORDER BY trong câu truy vấn SELECT được sử dụng để sắp xếp các bản ghi theo yêu cầu của người dùng.', answer: true },
+                    { text: 'd. Mệnh đề JOIN chỉ có thể sử dụng trong câu truy vấn SELECT khi có ít nhất ba bảng tham gia.', answer: false }
+                ]
+            },
+
+            // ================= BÀI 15 =================
+            { id: '15-m1', lesson: 15, type: 'mcq', q: 'Vấn đề bảo mật đối với người dùng là?', options: ['Đặt các bảo mật cao, mật khẩu cực khó nhớ', 'Chỉ cho người nhà xem thông tin dữ liệu', 'Cho bất kỳ ai cũng có thể xem dữ liệu', 'Phải có ý thức bảo vệ thông tin'], answer: 3 },
+            { id: '15-m2', lesson: 15, type: 'mcq', q: 'Nhiệm vụ của người phân tích và người QTCSDL trong bảo mật dữ liệu là?', options: ['Phải có các giải pháp tốt về phần cứng và phần mềm', 'Phải giảm chi phí mua bán cho người sử dụng', 'Đặt ra nhiều nguồn lợi cho bản thân', 'Chỉ cần tối ưu hóa CPU'], answer: 0 },
+            { id: '15-m3', lesson: 15, type: 'mcq', q: 'Những sự cố nào trong đảm bảo an toàn dữ liệu hay xảy ra nhất?', options: ['Sự cố về nguồn điện, hư hỏng thiết bị lưu trữ', 'Sự cố về không gian', 'Sự cố về thời gian', 'Sự cố về địa điểm'], answer: 0 },
+            { id: '15-m4', lesson: 15, type: 'mcq', q: 'Giải pháp cho hệ thống cấp điện không đủ công suất?', options: ['Giảm thiểu các máy tính, các thiết bị điện', 'Xây dựng hệ thống cung cấp điện đủ công suất', 'Giảm thiểu nhân lực', 'Đổi mô hình, trụ sở'], answer: 1 },
+            { id: '15-m5', lesson: 15, type: 'mcq', q: 'Giải pháp cho sự cố hệ thống cấp điện bị quá tải?', options: ['Thường xuyên kiểm tra hệ thống cấp điện', 'Thường xuyên kiểm tra hệ thống cấp điện, đặc biệt là trong thời gian nhu cầu sử dụng điện tăng cao', 'Cắt giảm các máy tính và đồ dùng điện tử', 'Cắt giảm nhân viên và chế độ thưởng'], answer: 1 },
+            { id: '15-m6', lesson: 15, type: 'mcq', q: 'Giải pháp cho sự cố hệ thống cấp điện dừng đột ngột?', options: ['Dùng bộ lưu điện để cấp điện ngay cho hệ thống máy tính QTCSDL', 'Để nó tự hồi phục', 'Thay đổi dữ liệu', 'Mua lượng điện lớn để dự trữ'], answer: 0 },
+            { id: '15-m7', lesson: 15, type: 'mcq', q: 'Bảo đảm an toàn dữ liệu là?', options: ['Đảm bảo cho người dùng dữ liệu luôn có sự thay đổi, đổi mới', 'Đảm bảo cho dữ liệu trong CSDL không bị sai lệch, mất mát khi dọn dẹp hệ thống phần cứng, phần mềm khi gặp sự cố rủi ro', 'Kiểm soát toàn bộ dữ liệu của người dùng', 'Đảm bảo cho hệ thống dữ liệu luôn được mở và truy cập trên diện rộng'], answer: 1 },
+            { id: '15-m8', lesson: 15, type: 'mcq', q: 'Giải pháp cho thiết bị lưu trữ bị hỏng vì quá tuổi thọ?', options: ['Dùng ít đi', 'Cắt giảm nhân sự', 'Chờ cho thiết bị hỏng rồi mua cái mới', 'Quản lý thời gian sử dụng của thiết bị lưu trữ, thay thế trước khi thiết bị đến giai đoạn xuống cấp'], answer: 3 },
+            { id: '15-m9', lesson: 15, type: 'mcq', q: 'Để tránh thiết bị đột tử và giữ được các dữ liệu thì ta cần?', options: ['Sao lưu dữ liệu sang thiết bị khác, kiểm tra và thay thế thiết bị', 'Bỏ thiết bị đó đi và làm lại các dữ liệu từ đầu', 'Tuyển người làm lại dữ liệu từ đầu cho chính xác', 'Cắt giảm nhân sự'], answer: 0 },
+            { id: '15-m10', lesson: 15, type: 'mcq', q: 'Khi xây dựng chính sách bảo mật cần bổ sung cả nội dung liên quan đến ….. ?', options: ['Luật dân sự', 'Ý thức và trách nhiệm của người dùng', 'Đạo đức và văn hóa xã hội', 'Bộ luật tố tụng hình sự'], answer: 1 },
+            { id: '15-m11', lesson: 15, type: 'mcq', q: 'Để bảo vệ các dữ liệu cá nhân và thông tin cá nhân, thì nên?', options: ['Đặt mật khẩu cho các dữ liệu đó', 'Cho họ hàng biết và quản lý hộ', 'Chỉ sử dụng các dữ liệu làm bằng công sức thủ công', 'Cập nhật các ứng dụng quản lý không rõ nguồn gốc'], answer: 0 },
+            {
+                id: '15-tf1', lesson: 15, type: 'tf',
+                q: 'Bảo mật cơ sở dữ liệu (CSDL) yêu cầu một chính sách bảo mật toàn diện:',
+                items: [
+                    { text: 'a. Bảo mật CSDL chỉ cần tập trung vào việc giám sát trạng thái hoạt động của hệ thống và người dùng.', answer: false },
+                    { text: 'b. Quy định về ý thức và trách nhiệm của người dùng đối với tài khoản và dữ liệu trong CSDL là một phần quan trọng trong công tác bảo mật.', answer: true },
+                    { text: 'c. Một chính sách bảo mật toàn diện cần bao gồm danh sách các nhóm người dùng và quyền hạn truy xuất CSDL tương ứng.', answer: true },
+                    { text: 'd. Chính sách bảo mật không cần đề cập đến việc xử lý những tình huống có thể xảy ra trong quá trình hoạt động của hệ thống.', answer: false }
+                ]
+            },
+            {
+                id: '15-tf2', lesson: 15, type: 'tf',
+                q: 'Bảo đảm an toàn dữ liệu trong hệ thống CSDL đòi hỏi các biện pháp đối phó sự cố:',
+                items: [
+                    { text: 'a. Dùng bộ lưu điện là một biện pháp để đảm bảo an toàn dữ liệu trong trường hợp hệ thống cấp điện ngừng đột ngột.', answer: true },
+                    { text: 'b. Thiết bị lưu trữ không cần thay thế cho đến khi gặp sự cố hư hỏng, ngay cả khi đã quá tuổi thọ.', answer: false },
+                    { text: 'c. Sao lưu dữ liệu định kỳ là cần thiết để bảo vệ dữ liệu trong trường hợp thiết bị lưu trữ bị hư hỏng.', answer: true },
+                    { text: 'd. Hệ thống cấp điện cần được kiểm tra thường xuyên để tránh tình trạng quá tải, đặc biệt trong các thời điểm nhu cầu sử dụng điện tăng cao.', answer: true }
+                ]
+            },
+
+            // ================= BÀI 16 =================
+            { id: '16-m1', lesson: 16, type: 'mcq', q: 'Quản trị là?', options: ['Là quản lý người sử dụng dữ liệu', 'Là hoạt động song song với một hoạt động cơ bản để thực hiện tốt nhất hoạt động cơ bản', 'Là một hoạt động nhằm thúc đẩy người dùng sử dụng dữ liệu một cách có kiểm soát', 'Là kiểm tra người sử dụng dữ liệu'], answer: 1 },
+            { id: '16-m2', lesson: 16, type: 'mcq', q: 'Mục đích của quản trị CSDL là?', options: ['Đảm bảo cho các hoạt động liên quan đến CSDL được thông suốt', 'Đảm bảo cho các hoạt động liên quan đến CSDL được an toàn', 'Đảm bảo cho các hoạt động liên quan đến CSDL có hiệu quả cao', 'Cả A, B, C đều đúng'], answer: 3 },
+            { id: '16-m3', lesson: 16, type: 'mcq', q: 'Vai trò quan trọng nhất của quản trị CSDL của một tổ chức là?', options: ['Đảm bảo để các CSDL của các tổ chức ấy luôn ở trong trạng thái sẵn sàng khi cần', 'Đảm bảo tính bảo mật của dữ liệu', 'Đảm bảo tính chuyên hóa của dữ liệu', 'Đảm bảo tính sử dụng chung của dữ liệu'], answer: 0 },
+            { id: '16-m4', lesson: 16, type: 'mcq', q: 'Nhà quản trị CSDL là?', options: ['Người thực thi các sự cố về nguồn điện', 'Người thực thi các sự cố về hư hỏng thiết bị lưu trữ', 'Người thực thi các sự cố về không gian và thời gian', 'Người thực thi các hoạt động quản trị CSDL'], answer: 3 },
+            { id: '16-m5', lesson: 16, type: 'mcq', q: 'Nhà quản trị CSDL có mấy nhiệm vụ chính?', options: ['3', '4', '5', '6'], answer: 1 },
+            { id: '16-m6', lesson: 16, type: 'mcq', q: 'Phẩm chất của một nhà quản trị CSDL là?', options: ['Cẩn thận, tỉ mỉ', 'Khả năng tự học tập', 'Kỹ năng ngoại ngữ, chuyên môn cao', 'Cả A, B, C đều đúng'], answer: 3 },
+            { id: '16-m7', lesson: 16, type: 'mcq', q: 'Để quản trị được một CSDL điều quan trọng nhất là?', options: ['Phải làm chủ được một hệ QTCSDL', 'Biết cài đặt, thiết lập các tham số cần thiết', 'Thành thạo ngôn ngữ quản trị', 'Cả A, B, C đều đúng'], answer: 3 },
+            { id: '16-m8', lesson: 16, type: 'mcq', q: 'Nhà quản trị cần phải làm gì để tránh rủi ro về sự cố cho các dữ liệu?', options: ['Thuê người làm lại các dữ liệu', 'Sao lưu các bản dữ liệu', 'Mua bán dữ liệu', 'Thường xuyên trao đổi dữ liệu'], answer: 1 },
+            { id: '16-m9', lesson: 16, type: 'mcq', q: 'Ngoài những công việc chính ra thì nhà quản trị CSDL nên làm gì?', options: ['Nghiên cứu CSDL', 'Xây dựng quy trình quản lý CSDL', 'Tư vấn cho khách hàng về quản lý CSDL', 'Cả A, B, C đều đúng'], answer: 3 },
+            { id: '16-m10', lesson: 16, type: 'mcq', q: 'Cơ hội việc làm cho các nhà quản trị CSDL là?', options: ['Rất lớn', 'Không có', 'Nhỏ và hẹp', 'Không tìm thấy nguồn tuyển dụng nào'], answer: 0 },
+            { id: '16-m11', lesson: 16, type: 'mcq', q: 'Tìm kiếm những việc làm liên quan đến quản trị CSDL ở đâu là thuận tiện nhất?', options: ['Đi hỏi từng công ty', 'Internet', 'Hỏi bạn bè', 'Hỏi bác nông dân'], answer: 1 },
+            { id: '16-m12', lesson: 16, type: 'mcq', q: 'Những ngành học có liên quan đến quản trị CSDL là?', options: ['Khoa học máy tính', 'Hệ thống thông tin', 'Khoa học dữ liệu', 'Cả A, B, C đều đúng'], answer: 3 },
+            {
+                id: '16-tf1', lesson: 16, type: 'tf',
+                q: 'Quản trị cơ sở dữ liệu (CSDL):',
+                items: [
+                    { text: 'a. Một trong những nhiệm vụ của quản trị CSDL là cài đặt và nâng cấp các hệ QTCSDL.', answer: true },
+                    { text: 'b. Quản trị CSDL không cần quan tâm đến việc đảm bảo tài nguyên cho các hoạt động của CSDL.', answer: false },
+                    { text: 'c. Đảm bảo an toàn và bảo mật cho dữ liệu là một nhiệm vụ thiết yếu trong quản trị CSDL.', answer: true },
+                    { text: 'd. Quản trị CSDL chỉ tập trung vào việc tạo lập CSDL mà không cần điều chỉnh CSDL sau khi đã tạo.', answer: false }
+                ]
+            },
+            {
+                id: '16-tf2', lesson: 16, type: 'tf',
+                q: 'Cơ hội việc làm trong lĩnh vực quản trị CSDL:',
+                items: [
+                    { text: 'a. Nhu cầu nhân lực quản trị CSDL đang giảm do sự phát triển của các ứng dụng tin học.', answer: false },
+                    { text: 'b. Có thể tìm thấy rất nhiều địa chỉ tuyển dụng quản trị CSDL thông qua công cụ tìm kiếm trên Internet.', answer: true },
+                    { text: 'c. Việc làm trong lĩnh vực quản trị CSDL chỉ giới hạn ở một số ít công ty lớn.', answer: false },
+                    { text: 'd. Sự phát triển của các ứng dụng tin học sử dụng CSDL làm tăng nhu cầu nhân lực quản trị CSDL.', answer: true }
+                ]
+            }
+        ];
+
+        // Trạng thái ứng dụng
+        let selectedLesson = 'all';
+        let selectedType = 'all';
+        let quizQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {}; // { qId: number | { selections: [bool/null], checked: bool, correctCount: number } }
+
+        // Khởi tạo giao diện trang chủ
+        function initHome() {
+            renderLessonGrid();
+            bindTypeButtons();
+            updateCounts();
+        }
+
+        function renderLessonGrid() {
+            const grid = document.getElementById('lessonGrid');
+            grid.innerHTML = LESSONS.map(l => {
+                const count = QUESTION_BANK.filter(q => l.id === 'all' || q.lesson === l.id).length;
+                const isSelected = selectedLesson === l.id;
+                return `
+                    <button type="button" onclick="selectLesson('${l.id}')"
+                        class="flex items-start gap-3 p-3.5 rounded-2xl border-2 text-left transition ${isSelected
+                            ? 'border-indigo-600 bg-indigo-50/80 shadow-sm ring-2 ring-indigo-200/70'
+                            : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'}">
+                        <span class="text-2xl shrink-0 mt-0.5">${l.icon}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-slate-900 text-sm">${l.title}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${count} câu</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5 line-clamp-1">${l.subtitle}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectLesson(id) {
+            selectedLesson = id === 'all' ? 'all' : Number(id);
+            renderLessonGrid();
+            updateCounts();
+        }
+
+        function bindTypeButtons() {
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedType = btn.dataset.type;
+                    updateTypeUI();
+                    updateCounts();
+                });
+            });
+            updateTypeUI();
+        }
+
+        function updateTypeUI() {
+            document.querySelectorAll('.type-btn').forEach(btn => {
+                const active = btn.dataset.type === selectedType;
+                btn.className = active
+                    ? 'type-btn flex items-center justify-between px-4 py-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50/80 text-indigo-900 text-left transition font-bold shadow-sm'
+                    : 'type-btn flex items-center justify-between px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 text-slate-700 text-left transition font-medium';
+            });
+        }
+
+        function updateCounts() {
+            const lessonPool = QUESTION_BANK.filter(q => selectedLesson === 'all' || q.lesson === selectedLesson);
+            const mcqCount = lessonPool.filter(q => q.type === 'mcq').length;
+            const tfCount = lessonPool.filter(q => q.type === 'tf').length;
+
+            document.getElementById('countAll').textContent = lessonPool.length;
+            document.getElementById('countMcq').textContent = mcqCount;
+            document.getElementById('countTf').textContent = tfCount;
+
+            const finalCount = selectedType === 'all' ? lessonPool.length : (selectedType === 'mcq' ? mcqCount : tfCount);
+            document.getElementById('selectedCountBadge').textContent = `${finalCount} câu`;
+            document.getElementById('startQuizBtn').disabled = finalCount === 0;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startQuiz(customPool = null) {
+            let pool = customPool ? [...customPool] : QUESTION_BANK.filter(q => {
+                const matchLesson = selectedLesson === 'all' || q.lesson === selectedLesson;
+                const matchType = selectedType === 'all' || q.type === selectedType;
+                return matchLesson && matchType;
+            });
+
+            if (pool.length === 0) return;
+
+            if (!customPool && document.getElementById('shuffleToggle').checked) {
+                pool = shuffleArray(pool);
+            }
+
+            quizQuestions = pool;
+            currentIndex = 0;
+            userAnswers = {};
+
+            // UI switch
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('headerHomeBtn').classList.remove('hidden');
+
+            const lessonInfo = LESSONS.find(l => l.id === selectedLesson);
+            document.getElementById('quizLessonLabel').textContent = customPool ? 'Làm lại câu sai' : (lessonInfo ? lessonInfo.title : 'Tổng hợp');
+            document.getElementById('gridTotalLabel').textContent = `${quizQuestions.length} câu`;
+
+            renderQuestion();
+            renderQuestionGrid();
+            updateTopStats();
+        }
+
+        function goHome() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('headerHomeBtn').classList.add('hidden');
+        }
+
+        function getQuestionStatus(q) {
+            const ans = userAnswers[q.id];
+            if (ans === undefined) return 'unanswered';
+            if (q.type === 'mcq') {
+                return ans === q.answer ? 'correct' : 'wrong';
+            } else {
+                if (!ans.checked) return 'unanswered';
+                if (ans.correctCount === q.items.length) return 'correct';
+                if (ans.correctCount === 0) return 'wrong';
+                return 'partial';
+            }
+        }
+
+        function calculateScore() {
+            let score = 0;
+            let answered = 0;
+            let fullyCorrect = 0;
+
+            quizQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (q.type === 'mcq' && ans !== undefined) {
+                    answered++;
+                    if (ans === q.answer) {
+                        score += 1;
+                        fullyCorrect++;
+                    }
+                } else if (q.type === 'tf' && ans && ans.checked) {
+                    answered++;
+                    const ratio = ans.correctCount / q.items.length;
+                    score += ratio;
+                    if (ans.correctCount === q.items.length) fullyCorrect++;
+                }
+            });
+
+            return {
+                score: Math.round(score * 100) / 100,
+                answered,
+                fullyCorrect,
+                total: quizQuestions.length
+            };
+        }
+
+        function updateTopStats() {
+            const stats = calculateScore();
+            document.getElementById('answeredCount').textContent = `${stats.answered}/${stats.total}`;
+            document.getElementById('scoreDisplay').textContent = stats.score;
+            const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        function renderQuestionGrid() {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = quizQuestions.map((q, idx) => {
+                const status = getQuestionStatus(q);
+                const isCurrent = idx === currentIndex;
+                let colorClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                if (status === 'correct') colorClass = 'bg-emerald-500 text-white hover:bg-emerald-600';
+                else if (status === 'wrong') colorClass = 'bg-rose-500 text-white hover:bg-rose-600';
+                else if (status === 'partial') colorClass = 'bg-amber-400 text-slate-900 hover:bg-amber-500';
+
+                const ringClass = isCurrent ? 'ring-2 ring-offset-2 ring-indigo-600 font-extrabold scale-105' : 'font-semibold';
+                return `
+                    <button type="button" onclick="jumpTo(${idx})"
+                        class="h-9 rounded-xl text-xs transition ${colorClass} ${ringClass}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentIndex];
+            const card = document.getElementById('questionCard');
+            card.classList.remove('fade-in');
+            void card.offsetWidth;
+            card.classList.add('fade-in');
+
+            document.getElementById('qNumberTag').textContent = `Câu ${currentIndex + 1} / ${quizQuestions.length}`;
+            document.getElementById('qLessonTag').textContent = `Bài ${q.lesson}`;
+            document.getElementById('qTypeTag').textContent = q.type === 'mcq' ? 'Trắc nghiệm' : 'Đúng / Sai';
+            document.getElementById('questionText').textContent = q.q;
+
+            // Extra HTML (like table)
+            const extraDiv = document.getElementById('questionExtra');
+            if (q.extraHtml) {
+                extraDiv.innerHTML = q.extraHtml;
+                extraDiv.classList.remove('hidden');
+            } else {
+                extraDiv.innerHTML = '';
+                extraDiv.classList.add('hidden');
+            }
+
+            // Status Badge
+            const badge = document.getElementById('qStatusBadge');
+            const status = getQuestionStatus(q);
+            badge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-700', 'bg-rose-100', 'text-rose-700', 'bg-amber-100', 'text-amber-700');
+            if (status === 'correct') {
+                badge.textContent = '✓ Chính xác';
+                badge.classList.add('bg-emerald-100', 'text-emerald-700');
+            } else if (status === 'wrong') {
+                badge.textContent = '✕ Chưa đúng';
+                badge.classList.add('bg-rose-100', 'text-rose-700');
+            } else if (status === 'partial') {
+                badge.textContent = `Đúng ${userAnswers[q.id].correctCount}/${q.items.length} ý`;
+                badge.classList.add('bg-amber-100', 'text-amber-700');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            const tfActionArea = document.getElementById('tfActionArea');
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            if (q.type === 'mcq') {
+                tfActionArea.classList.add('hidden');
+                const letters = ['A', 'B', 'C', 'D'];
+                const userChoice = userAnswers[q.id];
+                const isAnswered = userChoice !== undefined;
+
+                optionsContainer.innerHTML = q.options.map((opt, idx) => {
+                    let btnClass = 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800';
+                    let badgeClass = 'bg-slate-100 text-slate-600';
+
+                    if (isAnswered) {
+                        if (idx === q.answer) {
+                            btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500';
+                            badgeClass = 'bg-emerald-500 text-white';
+                        } else if (idx === userChoice && userChoice !== q.answer) {
+                            btnClass = 'border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500';
+                            badgeClass = 'bg-rose-500 text-white';
+                        } else {
+                            btnClass = 'border-slate-200 bg-slate-50 text-slate-400 opacity-75';
+                        }
+                    }
+
+                    return `
+                        <button type="button" ${isAnswered ? 'disabled' : ''} onclick="selectMcq(${idx})"
+                            class="w-full flex items-start gap-3.5 p-4 rounded-2xl border-2 text-left transition ${btnClass}">
+                            <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${badgeClass}">
+                                ${letters[idx]}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                if (isAnswered) {
+                    const ok = userChoice === q.answer;
+                    feedbackBox.className = `mt-5 p-4 rounded-2xl border text-sm font-medium ${ok ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-rose-50 border-rose-200 text-rose-800'}`;
+                    feedbackBox.textContent = ok
+                        ? '🎉 Chính xác! Bạn đã chọn đúng đáp án.'
+                        : `💡 Chưa đúng rồi! Đáp án chính xác là ${letters[q.answer]}: "${q.options[q.answer]}"`;
+                }
+            } else {
+                // True / False
+                tfActionArea.classList.remove('hidden');
+                if (!userAnswers[q.id]) {
+                    userAnswers[q.id] = { selections: q.items.map(() => null), checked: false, correctCount: 0 };
+                }
+                const state = userAnswers[q.id];
+
+                optionsContainer.innerHTML = q.items.map((item, idx) => {
+                    const sel = state.selections[idx];
+                    let rowBg = 'bg-slate-50/70 border-slate-200';
+                    let resultIcon = '';
+
+                    if (state.checked) {
+                        const isRight = sel === item.answer;
+                        rowBg = isRight ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300';
+                        resultIcon = isRight
+                            ? `<span class="text-xs font-bold text-emerald-700 ml-1">✓ Đúng</span>`
+                            : `<span class="text-xs font-bold text-rose-700 ml-1">✕ Đáp án: ${item.answer ? 'Đúng' : 'Sai'}</span>`;
+                    }
+
+                    const trueBtnClass = sel === true
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                        : 'bg-white text-slate-700 border-slate-300 hover:border-emerald-400';
+                    const falseBtnClass = sel === false
+                        ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                        : 'bg-white text-slate-700 border-slate-300 hover:border-rose-400';
+
+                    return `
+                        <div class="p-3.5 sm:p-4 rounded-2xl border ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="text-sm font-medium text-slate-800 leading-relaxed flex-1">
+                                ${item.text} ${resultIcon}
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" ${state.checked ? 'disabled' : ''} onclick="selectTf(${idx}, true)"
+                                    class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${trueBtnClass}">
+                                    Đúng
+                                </button>
+                                <button type="button" ${state.checked ? 'disabled' : ''} onclick="selectTf(${idx}, false)"
+                                    class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold transition ${falseBtnClass}">
+                                    Sai
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                const checkBtn = document.getElementById('checkTfBtn');
+                const hint = document.getElementById('tfHintText');
+                if (state.checked) {
+                    checkBtn.classList.add('hidden');
+                    hint.textContent = `Đã chấm: ${state.correctCount}/${q.items.length} ý đúng.`;
+                    feedbackBox.className = `mt-5 p-4 rounded-2xl border text-sm font-medium ${state.correctCount === q.items.length ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-amber-50 border-amber-200 text-amber-800'}`;
+                    feedbackBox.textContent = state.correctCount === q.items.length
+                        ? '🎉 Xuất sắc! Bạn trả lời đúng cả 4 ý.'
+                        : `💡 Bạn trả lời đúng ${state.correctCount}/${q.items.length} ý. Xem đáp án chi tiết ngay trên từng dòng nhé!`;
+                } else {
+                    checkBtn.classList.remove('hidden');
+                    const pickedCount = state.selections.filter(v => v !== null).length;
+                    hint.textContent = `Đã chọn ${pickedCount}/${q.items.length} ý. Chọn xong nhấn "Kiểm tra đáp án".`;
+                }
+            }
+
+            // Nav buttons state
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtn.textContent = 'Xem kết quả';
+                nextBtn.onclick = finishQuiz;
+            } else {
+                nextBtn.innerHTML = `Câu tiếp theo <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        function selectMcq(optionIdx) {
+            const q = quizQuestions[currentIndex];
+            if (userAnswers[q.id] !== undefined) return;
+            userAnswers[q.id] = optionIdx;
+            renderQuestion();
+            renderQuestionGrid();
+            updateTopStats();
+        }
+
+        function selectTf(itemIdx, value) {
+            const q = quizQuestions[currentIndex];
+            const state = userAnswers[q.id];
+            if (!state || state.checked) return;
+            state.selections[itemIdx] = value;
+            renderQuestion();
+        }
+
+        function checkTrueFalse() {
+            const q = quizQuestions[currentIndex];
+            const state = userAnswers[q.id];
+            if (!state || state.checked) return;
+
+            let correct = 0;
+            q.items.forEach((item, idx) => {
+                if (state.selections[idx] === item.answer) correct++;
+            });
+
+            state.checked = true;
+            state.correctCount = correct;
+            renderQuestion();
+            renderQuestionGrid();
+            updateTopStats();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                renderQuestionGrid();
+            }
+        }
+
+        function jumpTo(idx) {
+            currentIndex = idx;
+            renderQuestion();
+            renderQuestionGrid();
+        }
+
+        function finishQuiz() {
+            const stats = calculateScore();
+            const pct = stats.total > 0 ? Math.round((stats.score / stats.total) * 100) : 0;
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            document.getElementById('finalPercent').textContent = `${pct}%`;
+            document.getElementById('statScore').textContent = `${stats.score}/${stats.total}`;
+            document.getElementById('statCorrect').textContent = stats.fullyCorrect;
+            document.getElementById('statWrong').textContent = stats.total - stats.fullyCorrect;
+
+            let emoji = '💪';
+            let msg = 'Cố gắng thêm chút nữa nhé, ôn lại các câu sai là nhớ ngay!';
+            if (pct >= 90) {
+                emoji = '🏆';
+                msg = 'Xuất sắc! Bạn đã nắm rất vững kiến thức Tin học 11 rồi!';
+            } else if (pct >= 75) {
+                emoji = '🎉';
+                msg = 'Rất tốt! Chỉ cần ôn nhẹ lại vài câu nữa là đạt điểm tối đa.';
+            } else if (pct >= 50) {
+                emoji = '👍';
+                msg = 'Khá ổn rồi! Thử làm lại những câu sai để ghi nhớ sâu hơn nhé.';
+            }
+            document.getElementById('resultEmoji').textContent = emoji;
+            document.getElementById('resultMessage').textContent = msg;
+
+            const wrongQuestions = quizQuestions.filter(q => getQuestionStatus(q) !== 'correct');
+            const retryBtn = document.getElementById('retryWrongBtn');
+            if (wrongQuestions.length > 0) {
+                retryBtn.classList.remove('hidden');
+                retryBtn.textContent = `Làm lại ${wrongQuestions.length} câu sai / chưa làm`;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        function retryWrongQuestions() {
+            const wrongQuestions = quizQuestions.filter(q => getQuestionStatus(q) !== 'correct');
+            if (wrongQuestions.length > 0) {
+                startQuiz(wrongQuestions);
+            }
+        }
+
+        // Start
+        initHome();
+    </script>
+</body>
+</html>
